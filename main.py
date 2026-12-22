@@ -5,7 +5,7 @@ from google import genai
 from google.genai import types
 
 # Thử lần lượt từ trên xuống: model đầu bận thì chuyển sang model sau
-MODELS = ["gemini-4-hydrogen", "gemini-3.8-flash", "gemini-3.5-flash-lite"]
+MODELS = ["gemini-3.8-flash", "gemini-3.5-flash-lite"]
 
 # 429: hết lượt gọi, 5xx: máy chủ Gemini bận hoặc lỗi tạm thời
 TEMPORARY_ERRORS = {429, 500, 502, 503, 504}
