@@ -3,27 +3,21 @@ name: Run harness
 on:
   workflow_dispatch:
     inputs:
-      message:
-        description: "Tin nhắn gửi cho agent"
+      question:
+        description: "Câu hỏi cho Gemini"
         required: true
-        default: "Xin chào"
-
-permissions:
-  contents: read
+        default: "HIL testing là gì?"
 
 jobs:
   run:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v5
       - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
-      - name: Install Gemini SDK
-        run: pip install "google-genai>=3,<4"
-      - name: Run main.py
+      - run: pip install -r requirements.txt
+      - run: python hello_llm.py
         env:
-          USER_MESSAGE: ${{ inputs.message }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-        run: python main.py
+          QUESTION: ${{ inputs.question }}
