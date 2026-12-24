@@ -3,10 +3,10 @@ name: Run harness
 on:
   workflow_dispatch:
     inputs:
-      question:
-        description: "Câu hỏi cho Gemini"
+      questions:
+        description: "Các câu hỏi, cách nhau bằng dấu |"
         required: true
-        default: "HIL testing là gì?"
+        default: "Tôi tên là Bi Kho, tôi làm QA. | Tôi tên là gì? | Tôi làm nghề gì?"
 
 jobs:
   run:
@@ -20,4 +20,4 @@ jobs:
       - run: python main.py
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          QUESTION: ${{ inputs.question }}
+          QUESTIONS: ${{ inputs.questions }}
