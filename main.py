@@ -18,7 +18,7 @@ import sys
 
 from google import genai
 
-MODEL = "gemini-3.8-flash"
+MODEL = "gemini-3.5-flash"
 # System prompt: act as a QA assistant, answer in Vietnamese, max 3 sentences.
 SYSTEM = "Bạn là trợ lý QA. Trả lời bằng tiếng Việt, tối đa 3 câu."
 
@@ -103,6 +103,7 @@ def main():
         print("BẠN   :", question)
         print("GEMINI:", result.output_text)
         print("Số mục trong lịch sử:", len(history))
+        print("---History---- /n", history)
         # Input tokens grow each turn because the whole history is resent.
         print("Token vào:", result.usage.total_input_tokens)
 
