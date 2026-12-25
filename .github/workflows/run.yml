@@ -6,7 +6,7 @@ on:
       questions:
         description: "Các câu hỏi, cách nhau bằng dấu |"
         required: true
-        default: "Tôi tên là Bi Kho, tôi làm QA. | Tôi tên là gì? | Tôi làm nghề gì?"
+        default: "TC-002 pass hay fail?"
 
 jobs:
   run:
