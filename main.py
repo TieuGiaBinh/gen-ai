@@ -115,6 +115,7 @@ def main():
 
     # Lần gọi 1: Gemini trả lời luôn hoặc yêu cầu tool
     result = call_llm(client, history)
+    print('1st:', result.output_text)
     calls = [step for step in result.steps if step.type == "function_call"]
 
     if calls:
