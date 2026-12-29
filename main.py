@@ -136,7 +136,7 @@ def main():
             history.append(tool_result_step(call, output))
 
         # Lần gọi 2: Gemini đọc kết quả tool rồi trả lời
-        print('history before 2nd call', hostory)
+        print('history before 2nd call', history)
         result = call_llm(client, history)
         print("2nd:")
         for step in result.steps:
