@@ -115,9 +115,15 @@ def main():
 
     # Lần gọi 1: Gemini trả lời luôn hoặc yêu cầu tool
     result = call_llm(client, history)
-    print('1st:', result.output_text)
+    print("1st:")
+    for step in result.steps:
+        if step.type == "function_call":
+            print(f"  [function_call] {step.name}({step.arguments})")
+        else:
+            print(f"  [{step.type}]")
+    print("  output_text:", repr(result.output_text))
     calls = [step for step in result.steps if step.type == "function_call"]
-
+    print('calls are', calls)
     if calls:
         # Gemini may request several tools at once. Answer all of them before
         # calling it again.
@@ -128,7 +134,13 @@ def main():
 
         # Lần gọi 2: Gemini đọc kết quả tool rồi trả lời
         result = call_llm(client, history)
-
+        print("1st:")
+        for step in result.steps:
+            if step.type == "function_call":
+                print(f"  [function_call] {step.name}({step.arguments})")
+            else:
+                print(f"  [{step.type}]")
+        print("  output_text:", repr(result.output_text))
     print("GEMINI:", result.output_text)
 
 
