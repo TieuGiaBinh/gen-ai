@@ -112,7 +112,8 @@ def main():
         {"type": "user_input", "content": [{"type": "text", "text": question}]}
     ]
     print("BẠN:", question)
-
+    print('history before 1st call:', history)
+    
     # Lần gọi 1: Gemini trả lời luôn hoặc yêu cầu tool
     result = call_llm(client, history)
     print("1st:")
@@ -122,8 +123,10 @@ def main():
         else:
             print(f"  [{step.type}]")
     print("  output_text:", repr(result.output_text))
+    print('history after 1st call:', history)
     calls = [step for step in result.steps if step.type == "function_call"]
     print('calls are', calls)
+    
     if calls:
         # Gemini may request several tools at once. Answer all of them before
         # calling it again.
@@ -133,8 +136,9 @@ def main():
             history.append(tool_result_step(call, output))
 
         # Lần gọi 2: Gemini đọc kết quả tool rồi trả lời
+        print('history before 2nd call', hostory)
         result = call_llm(client, history)
-        print("1st:")
+        print("2nd:")
         for step in result.steps:
             if step.type == "function_call":
                 print(f"  [function_call] {step.name}({step.arguments})")
