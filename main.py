@@ -22,7 +22,7 @@ from google import genai
 
 from tools import TOOLS, run_tool
 
-MODEL = "gemini-3.5-flash"
+MODEL = "gemini-3.8-flash"
 # System instruction: a QA assistant that answers in Vietnamese, 3 sentences max.
 SYSTEM = "Bạn là trợ lý QA. Trả lời bằng tiếng Việt, tối đa 3 câu."
 
